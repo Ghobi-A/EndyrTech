@@ -1,0 +1,208 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight, Copy } from "lucide-react";
+import { services, plans } from "./content";
+const key = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
+export default function Contact({
+  topic,
+  quote,
+  privacy,
+}: {
+  topic: string;
+  quote: (s: string) => void;
+  privacy: () => void;
+}) {
+  const [draft, setDraft] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const result = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (!key) return;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    document.head.append(script);
+  }, []);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    const brief = [data.service, data.name, data.email, data.message].join(
+      "\n\n",
+    );
+    if (!key) {
+      setDraft(brief);
+      return;
+    }
+    if (!data["cf-turnstile-response"]) {
+      setMessage("Complete the security check or share your brief directly.");
+      setDraft(brief);
+      return;
+    }
+    setBusy(true);
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!r.ok || !(await r.json()).ok) throw Error();
+      form.reset();
+      quote("");
+      setMessage("Thank you. Your enquiry has been submitted.");
+    } catch {
+      setMessage(
+        "Delivery unconfirmed. You can share the brief directly below.",
+      );
+      setDraft(brief);
+    } finally {
+      setBusy(false);
+      window.turnstile?.reset();
+    }
+  }
+  return (
+    <section id="contact">
+      <div className="wrap space split">
+        <div>
+          <span className="kicker">Contact</span>
+          <h2>
+            Tell us about
+            <br />
+            your project.
+          </h2>
+          <p>
+            Share the problem you want to solve, your timeline and a rough
+            budget. The initial consultation is free.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/ghobi/"
+            target="_blank"
+            rel="noreferrer"
+            className="textlink"
+          >
+            Message Ghobi on LinkedIn <ArrowUpRight />
+          </a>
+        </div>
+        <form
+          onSubmit={submit}
+          onChange={() => {
+            setDraft("");
+            setMessage("");
+          }}
+        >
+          <div className="grid sm:grid-cols-2 gap-5">
+            <label>
+              Name
+              <input
+                required
+                name="name"
+                autoComplete="name"
+                maxLength={90}
+                pattern=".*\S.*"
+              />
+            </label>
+            <label>
+              Work email
+              <input
+                type="email"
+                required
+                name="email"
+                autoComplete="email"
+                maxLength={240}
+              />
+            </label>
+          </div>
+          <label>
+            Service
+            <select
+              name="service"
+              value={topic}
+              onChange={(e) => quote(e.target.value)}
+            >
+              <option value="">Help me choose</option>
+              {[
+                ...services.map((s) => s.name),
+                ...plans.map((p) => p[0] + " website"),
+                "Ongoing support",
+                "Technical consultancy",
+              ].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Project details
+            <textarea
+              required
+              name="message"
+              minLength={10}
+              maxLength={3000}
+              rows={4}
+            />
+          </label>
+          <p className="fine">
+            {!key &&
+              "Prepare a brief to share directly with Ghobi. Nothing is sent automatically. "}
+            <button type="button" className="underline" onClick={privacy}>
+              Privacy notice
+            </button>
+          </p>
+          {key && (
+            <div
+              className="cf-turnstile"
+              data-sitekey={key}
+              data-size="flexible"
+            />
+          )}
+          <button disabled={busy} className="btn">
+            {busy
+              ? "Submitting…"
+              : key
+                ? "Send enquiry"
+                : "Prepare project brief"}{" "}
+            <ArrowUpRight />
+          </button>
+          <div role="status">{message}</div>
+          {draft && (
+            <div>
+              <label>
+                Copy your brief and paste it into a message
+                <textarea ref={result} readOnly value={draft} />
+              </label>
+              <div className="flex flex-wrap gap-5">
+                <button
+                  type="button"
+                  className="textlink"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(draft);
+                      setMessage("Brief copied. Paste it into your message.");
+                    } catch {
+                      result.current?.select();
+                      setMessage("Use your device’s copy command.");
+                    }
+                  }}
+                >
+                  Copy brief <Copy size={18} />
+                </button>
+                <a
+                  className="textlink"
+                  href="https://ghobi-a.github.io/Portfolio/#contact"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open email contact <ArrowUpRight />
+                </a>
+              </div>
+            </div>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
