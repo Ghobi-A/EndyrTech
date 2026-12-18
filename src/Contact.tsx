@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { services, plans } from "./content";
 const key = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+const address = "ghobikan15@hotmail.co.uk";
+const mailto = (brief: string) =>
+  `mailto:${address}?subject=${encodeURIComponent("Endyr Tech project enquiry")}&body=${encodeURIComponent(brief.replace(/\r?\n/g, "\r\n"))}`;
 declare global {
   interface Window {
     turnstile?: { reset: () => void };
@@ -31,11 +34,18 @@ export default function Contact({
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    const brief = [data.service, data.name, data.email, data.message].join(
-      "\n\n",
-    );
+    const brief = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Service: ${data.service || "Help me choose"}`,
+      data.message,
+    ].join("\n\n");
     if (!key) {
       setDraft(brief);
+      setMessage(
+        "Your email app should open with your enquiry. Press send there to finish.",
+      );
+      window.location.href = mailto(brief);
       return;
     }
     if (!data["cf-turnstile-response"]) {
@@ -78,6 +88,11 @@ export default function Contact({
           <p>
             Share the problem you want to solve, your timeline and a rough
             budget. The initial consultation is free.
+          </p>
+          <p>
+            <a href={`mailto:${address}`} className="textlink">
+              {address}
+            </a>
           </p>
           <a
             href="https://www.linkedin.com/in/ghobi/"
@@ -147,7 +162,7 @@ export default function Contact({
           </label>
           <p className="fine">
             {!key &&
-              "Prepare a brief to share directly with Ghobi. Nothing is sent automatically. "}
+              "This opens your email app with your enquiry filled in, ready to send. "}
             <button type="button" className="underline" onClick={privacy}>
               Privacy notice
             </button>
@@ -164,14 +179,14 @@ export default function Contact({
               ? "Submitting…"
               : key
                 ? "Send enquiry"
-                : "Prepare project brief"}{" "}
+                : "Email my enquiry"}{" "}
             <ArrowUpRight />
           </button>
           <div role="status">{message}</div>
           {draft && (
             <div>
               <label>
-                Copy your brief and paste it into a message
+                Email app didn’t open? Copy this and send it to {address}
                 <textarea ref={result} readOnly value={draft} />
               </label>
               <div className="flex flex-wrap gap-5">
@@ -192,11 +207,9 @@ export default function Contact({
                 </button>
                 <a
                   className="textlink"
-                  href="https://ghobi-a.github.io/Portfolio/#contact"
-                  target="_blank"
-                  rel="noreferrer"
+                  href={mailto(draft)}
                 >
-                  Open email contact <ArrowUpRight />
+                  Open email app <ArrowUpRight />
                 </a>
               </div>
             </div>

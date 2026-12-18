@@ -18,7 +18,7 @@ Vite previews the frontend only. Use Vercel dev or an isolated Vercel preview en
 
 ## Enquiries
 
-By default, visitors prepare a brief locally, copy it and contact the founder via LinkedIn or the portfolio. Nothing is submitted automatically. No Supabase database, tracking scripts or account is needed.
+By default, the form opens the visitor's email app with the enquiry addressed to the founder. If no app opens, they can copy the brief. Nothing is submitted until the visitor sends that email. No Supabase database, tracking scripts or account is needed.
 
 To enable direct delivery on Vercel, import the repository with the Vite preset, build command npm run build and output directory dist. Configure all five variables from .env.example for the target environment and rebuild.
 

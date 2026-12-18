@@ -323,21 +323,15 @@ export default function App() {
             <Art />
             <div className="copy">
               <div className="eyebrow">
-                <i /> London, UK <b /> Technology consultancy
+                <i /> UK-wide <b /> Technology consultancy
               </div>
               <h1>
-                Engineering the
-                <br />
-                future of{" "}
-                <em>
-                  your
-                  <br />
-                  business.
-                </em>
+                Websites that bring your business{" "}
+                <em>more bookings and orders.</em>
               </h1>
               <p>
-                We build websites, integrate AI and turn business data into
-                better decisions. Based in London, working across the UK.
+                Custom websites from £500. We also integrate AI, automate
+                everyday work and turn business data into better decisions.
               </p>
               <div className="actions">
                 <a href="#contact" className="btn">
@@ -510,7 +504,7 @@ export default function App() {
               </div>
               <div>
                 <p>
-                  Endyr Tech is a London consultancy led by Ghobikan Aravindan,
+                  Endyr Tech is a UK technology consultancy led by Ghobikan Aravindan,
                   an engineer with an MSc in Data Science and a background in
                   operational risk and marketing analytics.
                 </p>
@@ -619,7 +613,7 @@ export default function App() {
 const privacy = {
   title: "Privacy notice",
   category: "Endyr Tech",
-  text: "Ghobikan Aravindan handles enquiries for Endyr Tech. We use your contact details and brief to respond and prepare a quote at your request. In draft mode your information stays in this browser until you share it. When direct submission is enabled, Cloudflare Turnstile checks for spam, Vercel processes the request and Resend delivers it by email. We keep enquiries only as needed for follow-up or record keeping. Please leave sensitive information out. For access, correction or deletion, contact the founder through the portfolio below. You may also complain to the UK ICO.",
-  url: "https://ghobi-a.github.io/Portfolio/#contact",
-  label: "Contact the founder",
+  text: "Ghobikan Aravindan handles enquiries for Endyr Tech. We use your contact details and brief to respond and prepare a quote at your request. If the form opens your email app, your information stays on your device until you press send. When direct submission is enabled, Cloudflare Turnstile checks for spam, Vercel processes the request and Resend delivers it by email. We keep enquiries only as needed for follow-up or record keeping. Please leave sensitive information out. For access, correction or deletion, email ghobikan15@hotmail.co.uk. You may also complain to the UK ICO.",
+  url: "mailto:ghobikan15@hotmail.co.uk",
+  label: "Email the founder",
 };

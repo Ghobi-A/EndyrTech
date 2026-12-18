@@ -273,7 +273,7 @@ h3 {
   font-weight: 680;
 }
 h1 {
-  font-size: clamp(64px, 5.84vw, 90px);
+  font-size: clamp(48px, 4.3vw, 70px);
   line-height: 1.04;
   letter-spacing: -0.055em;
   margin: 28px 0 24px;
@@ -701,7 +701,7 @@ dialog .btn {
     display: block;
   }
   h1 {
-    font-size: 6.4vw;
+    font-size: 5.2vw;
   }
   .hero {
     min-height: 580px;
