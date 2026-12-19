@@ -33,7 +33,7 @@ import {
 } from "simple-icons";
 import { gsap } from "gsap";
 import { services, projects, plans, insights, faq } from "./content";
-import Contact from "./Contact";
+import Contact, { contactAddress } from "./Contact";
 const Sculpture = lazy(() => import("./Sculpture"));
 const nav = ["Services", "Our work", "Pricing", "Insights", "About"];
 const anchor = (s: string) => "#" + s.toLowerCase().replace(" ", "-");
@@ -105,8 +105,8 @@ function Art() {
 function Brand() {
   return (
     <a className="brand" href="#home">
-      <img src="/endyr.svg" alt="" />
-      Endyr Tech
+      <img src="/corefen.svg" alt="" />
+      Corefen
     </a>
   );
 }
@@ -470,22 +470,14 @@ export default function App() {
         </section>
         <section id="insights" className="wrap space">
           <span className="kicker">Insights</span>
-          <h2>Independent research</h2>
-          {insights.map(([name, title, repo, text]) => (
+          <h2>Practical engineering insights</h2>
+          {insights.map(({ category, title, text }) => (
             <button
-              key={name}
+              key={title}
               className="row research reveal"
-              onClick={() =>
-                open({
-                  title,
-                  category: name,
-                  text,
-                  url: "https://github.com/Ghobi-A/" + repo,
-                  label: "Explore on GitHub",
-                })
-              }
+              onClick={() => open({ title, category, text })}
             >
-              <span>{name}</span>
+              <span>{category}</span>
               <h3>{title}</h3>
               <ArrowUpRight />
             </button>
@@ -495,32 +487,26 @@ export default function App() {
           <div className="wrap space">
             <div className="split">
               <div>
-                <span className="kicker">About Endyr Tech</span>
+                <span className="kicker">About Corefen</span>
                 <h2>
-                  Work directly with
+                  Practical engineering.
                   <br />
-                  your engineer.
+                  Lasting systems.
                 </h2>
               </div>
               <div>
                 <p>
-                  Endyr Tech is a UK technology consultancy led by Ghobikan Aravindan,
-                  an engineer with an MSc in Data Science and a background in
-                  operational risk and marketing analytics.
+                  Corefen is an independent UK technology consultancy and software
+                  engineering studio. We help businesses design, build and maintain
+                  digital systems, from customer-facing websites to AI, data and
+                  automation.
                 </p>
                 <p>
-                  From the first conversation to the final handover, you work
-                  with the person building your system. We agree a written
-                  scope, price and support period before development starts.
+                  Our approach brings consulting and engineering together: understand
+                  the business problem, agree a clear scope, build in reviewable
+                  milestones and hand over systems that clients can own and operate.
+                  We agree the price, timeline and support before development starts.
                 </p>
-                <a
-                  className="textlink"
-                  target="_blank"
-                  rel="noreferrer"
-                  href="https://ghobi-a.github.io/Portfolio/"
-                >
-                  View founder portfolio <ArrowUpRight />
-                </a>
               </div>
             </div>
             <div className="steps">
@@ -585,13 +571,13 @@ export default function App() {
           </a>
         </div>
         <div className="row">
-          <span>© 2026 Endyr Tech</span>
+          <span>© 2026 Corefen</span>
           <button onClick={() => open(privacy)}>Privacy</button>
           <button
             onClick={() =>
               open({
                 title: "Website terms",
-                category: "Endyr Tech",
+                category: "Corefen",
                 text: "Prices are starting estimates in GBP. Our written proposal sets the final scope, timeline and payment terms. An enquiry does not create a contract. External sites have their own terms and privacy practices. Project names and trademarks belong to their respective owners.",
               })
             }
@@ -612,8 +598,9 @@ export default function App() {
 }
 const privacy = {
   title: "Privacy notice",
-  category: "Endyr Tech",
-  text: "Ghobikan Aravindan handles enquiries for Endyr Tech. We use your contact details and brief to respond and prepare a quote at your request. If the form opens your email app, your information stays on your device until you press send. When direct submission is enabled, Cloudflare Turnstile checks for spam, Vercel processes the request and Resend delivers it by email. We keep enquiries only as needed for follow-up or record keeping. Please leave sensitive information out. For access, correction or deletion, email ghobikan15@hotmail.co.uk. You may also complain to the UK ICO.",
-  url: "mailto:ghobikan15@hotmail.co.uk",
-  label: "Email the founder",
+  category: "Corefen",
+  text: "Corefen uses your contact details and project brief to respond to enquiries and prepare a quote. A locally prepared brief stays on your device unless you choose to send it. When direct submission is enabled, Cloudflare Turnstile checks for spam, Vercel processes the request and Resend delivers it by email. We retain enquiries only as needed for follow-up or record keeping. Please leave sensitive information out. For access, correction or deletion, contact us through the enquiry channels shown on this website. You may also complain to the UK ICO.",
+  ...(contactAddress
+    ? { url: `mailto:${contactAddress}`, label: "Contact Corefen" }
+    : {}),
 };
