@@ -2,9 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { services, plans } from "./content";
 const key = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-const address = "ghobikan15@hotmail.co.uk";
+// Only expose a business inbox configured after ownership and delivery are verified.
+export const contactAddress = (import.meta.env.VITE_CONTACT_EMAIL || "").trim();
+const address = contactAddress;
 const mailto = (brief: string) =>
-  `mailto:${address}?subject=${encodeURIComponent("Endyr Tech project enquiry")}&body=${encodeURIComponent(brief.replace(/\r?\n/g, "\r\n"))}`;
+  `mailto:${address}?subject=${encodeURIComponent("Corefen project enquiry")}&body=${encodeURIComponent(brief.replace(/\r?\n/g, "\r\n"))}`;
 declare global {
   interface Window {
     turnstile?: { reset: () => void };
@@ -43,9 +45,11 @@ export default function Contact({
     if (!key) {
       setDraft(brief);
       setMessage(
-        "Your email app should open with your enquiry. Press send there to finish.",
+        address
+          ? "Your email app should open with your enquiry. Press send there to finish."
+          : "Your brief is ready to copy. Our business inbox is not yet available; nothing has been sent.",
       );
-      window.location.href = mailto(brief);
+      if (address) window.location.href = mailto(brief);
       return;
     }
     if (!data["cf-turnstile-response"]) {
@@ -89,19 +93,18 @@ export default function Contact({
             Share the problem you want to solve, your timeline and a rough
             budget. The initial consultation is free.
           </p>
-          <p>
-            <a href={`mailto:${address}`} className="textlink">
-              {address}
-            </a>
-          </p>
-          <a
-            href="https://www.linkedin.com/in/ghobi/"
-            target="_blank"
-            rel="noreferrer"
-            className="textlink"
-          >
-            Message Ghobi on LinkedIn <ArrowUpRight />
-          </a>
+          {address ? (
+            <p>
+              <a href={`mailto:${address}`} className="textlink">
+                {address}
+              </a>
+            </p>
+          ) : !key ? (
+            <p className="fine">
+              Our business inbox is being set up. You can prepare and copy a
+              project brief below, but enquiries cannot be sent from this page yet.
+            </p>
+          ) : null}
         </div>
         <form
           onSubmit={submit}
@@ -162,7 +165,9 @@ export default function Contact({
           </label>
           <p className="fine">
             {!key &&
-              "This opens your email app with your enquiry filled in, ready to send. "}
+              (address
+                ? "This opens your email app with your enquiry filled in, ready to send. "
+                : "This prepares a local draft only; nothing is submitted. ")}
             <button type="button" className="underline" onClick={privacy}>
               Privacy notice
             </button>
@@ -179,14 +184,18 @@ export default function Contact({
               ? "Submitting…"
               : key
                 ? "Send enquiry"
-                : "Email my enquiry"}{" "}
+                : address
+                  ? "Email my enquiry"
+                  : "Prepare project brief"}{" "}
             <ArrowUpRight />
           </button>
           <div role="status">{message}</div>
           {draft && (
             <div>
               <label>
-                Email app didn’t open? Copy this and send it to {address}
+                {address
+                  ? "Copy this brief and send it to " + address
+                  : "Copy your project brief for later"}
                 <textarea ref={result} readOnly value={draft} />
               </label>
               <div className="flex flex-wrap gap-5">
@@ -205,12 +214,11 @@ export default function Contact({
                 >
                   Copy brief <Copy size={18} />
                 </button>
-                <a
-                  className="textlink"
-                  href={mailto(draft)}
-                >
-                  Open email app <ArrowUpRight />
-                </a>
+                {address && (
+                  <a className="textlink" href={mailto(draft)}>
+                    Open email app <ArrowUpRight />
+                  </a>
+                )}
               </div>
             </div>
           )}
