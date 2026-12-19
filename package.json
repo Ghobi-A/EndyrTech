@@ -1,5 +1,5 @@
 {
-  "name": "endyr-tech",
+  "name": "corefen",
   "version": "1.0.0",
   "scripts": {
     "test": "node --test tests/*.mjs",
