@@ -52,7 +52,7 @@ export default async function contact(req, res) {
       body: JSON.stringify({
         from: CONTACT_FROM,
         to: [CONTACT_TO],
-        subject: "Endyr Tech project enquiry",
+        subject: "Corefen project enquiry",
         reply_to: email,
         text: [name, email, service || "General enquiry", message].join("\n\n"),
       }),
