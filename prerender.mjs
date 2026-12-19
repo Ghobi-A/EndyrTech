@@ -5,11 +5,11 @@ import { createElement } from "react";
 await build({
   build: {
     ssr: "src/App.tsx",
-    outDir: "node_modules/.endyr-ssr",
+    outDir: "node_modules/.corefen-ssr",
     emptyOutDir: true,
   },
 });
-const { default: App } = await import("./node_modules/.endyr-ssr/App.js");
+const { default: App } = await import("./node_modules/.corefen-ssr/App.js");
 const html = await readFile("dist/index.html", "utf8");
 const markup = renderToString(createElement(App));
 await writeFile(
