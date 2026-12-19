@@ -92,24 +92,21 @@ export const projects = [
   },
 ];
 export const insights = [
-  [
-    "Demand Intelligence",
-    "Do personalised recommendations beat popular picks?",
-    "Demand-Intelligence",
-    "A recommendation model can look impressive until it meets a strong popularity baseline. Across five rolling test quarters on Steam reviews, combining three approaches with validation-tuned weights improved NDCG@10 by 7–24% against a fixed 50/50 blend. These results measure ranking quality offline. Sales impact would need a separate live experiment.",
-  ],
-  [
-    "EdgeAuth",
-    "How should a face verification system be evaluated?",
-    "Facial-Recognition-Smart-Lock",
-    "Average recognition performance can hide important differences between groups. The project examines false matches alongside device constraints. For a deployment decision, establish the acceptable error rates, inspect the worst-performing slices and measure latency on the target hardware.",
-  ],
-  [
-    "Differential privacy",
-    "How much accuracy does privacy cost?",
-    "dp-insurance",
-    "Adding noise to individual features and training with private gradients affect a model differently. The research compares predictive performance at different privacy budgets and examines how results change across geographic samples. A useful evaluation reports privacy assumptions alongside model quality.",
-  ],
+  {
+    category: "Web systems",
+    title: "What makes a website commercially useful?",
+    text: "Start with the action your customer needs to take: book, order, request a quote or find the right information. Make that action fast and accessible on a phone, measure where users abandon the process and improve the journey based on evidence. A polished interface matters, but the workflow behind it matters just as much.",
+  },
+  {
+    category: "AI & automation",
+    title: "Where should a business introduce AI?",
+    text: "Choose a repetitive task with a clear success criterion rather than automating an entire process at once. Test the system on realistic examples, define which outputs require human review, record failures and measure the benefit against the existing workflow before expanding coverage.",
+  },
+  {
+    category: "Data & analytics",
+    title: "Build analytics around decisions, not dashboards.",
+    text: "A useful reporting system starts with a decision, the people making it and the information they need. Establish consistent metric definitions, check data quality and compare forecasts to simple baselines. The objective is not more charts, but better and more timely decisions.",
+  },
 ];
 export const plans = [
   [
